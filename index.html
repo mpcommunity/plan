@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101525">
+<title>YOUCAN! — تو می‌تونی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#0b1020;--panel:rgba(22,30,51,.82);--panel2:#171f35;--line:rgba(255,255,255,.09);
+ --text:#f4f6ff;--muted:#9ba6c1;--purple:#9b8cff;--cyan:#62d7e8;--green:#55d6a0;
+ --orange:#ffbd75;--pink:#ff83b5;--shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(106,91,220,.20),transparent 35%),radial-gradient(ellipse at 92% 18%,rgba(41,181,198,.12),transparent 30%),var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.bg-orb{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.12;pointer-events:none;z-index:-1;animation:float 13s ease-in-out infinite alternate}
+.orb1{background:#7865ff;top:15%;right:-180px}.orb2{background:#28c5c9;bottom:0;left:-180px;animation-delay:-5s}
+@keyframes float{to{transform:translate(35px,-45px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(155,140,255,.25)}50%{box-shadow:0 0 0 10px rgba(155,140,255,0)}}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+*{scrollbar-width:thin;scrollbar-color:#424b69 transparent}
+.wrap{width:min(1220px,calc(100% - 36px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 18px;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#9b8cff,#5bd3e5);display:grid;place-items:center;color:#11172a;font-size:23px;font-weight:900;box-shadow:0 8px 30px #8170ff44}
+.brand-name{font-size:21px;font-weight:900;letter-spacing:.5px}.brand-name span{color:var(--cyan)}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:-4px}
+.header-right{display:flex;align-items:center;gap:10px}
+.clock{padding:9px 14px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:#dce4ff;font-size:13px;font-variant-numeric:tabular-nums}
+.icon-btn,.ghost-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:12px;padding:10px 13px}
+.icon-btn:hover,.ghost-btn:hover{background:#ffffff14}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:27px;padding:27px 30px;background:linear-gradient(115deg,rgba(105,92,205,.22),rgba(40,170,190,.09) 60%,rgba(255,255,255,.025));box-shadow:var(--shadow);animation:rise .6s ease both}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff0d;border-radius:50%;left:-70px;top:-130px;box-shadow:0 0 0 30px #ffffff04,0 0 0 60px #ffffff03}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-size:12px;font-weight:700;background:#62d7e812;border:1px solid #62d7e82c;padding:6px 11px;border-radius:99px}
+h1{font-size:clamp(25px,4vw,39px);line-height:1.55;margin:13px 0 5px;font-weight:900}
+h1 .gradient{background:linear-gradient(90deg,#c1b6ff,#68e0e6,#c1b6ff);background-size:200%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero p{margin:5px 0 18px;color:#c0c9df;font-size:14px;line-height:2}
+.quote{padding:13px 16px;background:#090e1b66;border:1px solid #ffffff12;border-radius:15px;max-width:720px;color:#e8eaff;font-size:14px;line-height:2}
+.quote small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
+.stat{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:18px;padding:16px;min-height:104px;animation:rise .6s ease both}
+.stat:nth-child(2){animation-delay:.06s}.stat:nth-child(3){animation-delay:.12s}.stat:nth-child(4){animation-delay:.18s}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#ffffff0b;font-size:16px}
+.stat strong{display:block;font-size:25px;margin-top:6px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat strong small{font-size:11px;color:var(--muted);font-weight:500}
+.progress-section{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:17px 19px;margin-bottom:20px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.progress-head b{font-size:14px}.progress-head span{font-size:12px;color:var(--muted)}
+.progress-track{height:10px;border-radius:20px;background:#ffffff12;overflow:hidden;display:flex}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .5s ease}
+.progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.panel{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);border-radius:22px;padding:19px;box-shadow:0 12px 40px #00000012}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.section-head h2{font-size:17px;margin:0;font-weight:800}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.day-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 12px;margin-bottom:5px}
+.day-tab{white-space:nowrap;border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:#ffffff06;color:#b9c3dc;font-size:12px;transition:.2s}
+.day-tab.active{background:linear-gradient(135deg,#8e7cff,#5cbfd4);color:#101629;border-color:transparent;font-weight:800;box-shadow:0 6px 20px #8272ff35}
+.day-info{display:flex;justify-content:space-between;align-items:center;margin:3px 0 13px;color:var(--muted);font-size:12px;gap:10px}
+.task-list{display:flex;flex-direction:column;gap:9px}
+.task{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);background:#ffffff05;border-radius:16px;transition:.22s;animation:rise .35s ease both}
+.task:hover{transform:translateY(-2px);border-color:#9b8cff66;background:#ffffff09}
+.task.done{opacity:.62;background:#55d6a00b}
+.task.done .task-title{text-decoration:line-through;text-decoration-color:#55d6a0}
+.time{font-size:12px;font-weight:700;color:#c4baff;direction:ltr;text-align:center;background:#9b8cff12;border:1px solid #9b8cff25;padding:8px 5px;border-radius:11px;font-variant-numeric:tabular-nums}
+.task-title{font-size:13px;font-weight:800;margin-bottom:4px}
+.task-meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:10px}
+.tag{padding:3px 7px;border-radius:7px;background:#ffffff0b}
+.tag.practical{color:#75e0bd;background:#55d6a012}.tag.theory{color:#a99cff;background:#9b8cff14}.tag.break{color:#ffcb8e;background:#ffbd7512}
+.task-actions{display:flex;align-items:center;gap:7px}
+.detail-btn{border:1px solid var(--line);background:#ffffff08;color:#d8def2;padding:7px 9px;border-radius:9px;font-size:10px}
+.check{appearance:none;width:22px;height:22px;border:1.5px solid #77819d;border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.check:checked{background:var(--green);border-color:var(--green)}
+.check:checked:after{content:"✓";color:#10231e;font-size:15px;font-weight:900}
+.side{display:flex;flex-direction:column;gap:16px}
+.now-card{background:linear-gradient(145deg,#29274c,#172c42);border:1px solid #ffffff15;border-radius:21px;padding:19px;position:relative;overflow:hidden}
+.now-card:after{content:"✦";position:absolute;left:18px;top:12px;font-size:65px;color:#ffffff0b}
+.now-label{font-size:11px;color:#b8c5e1}.now-title{font-size:17px;font-weight:800;margin:8px 0}.now-time{font-size:12px;color:#b9c7e4}
+.now-status{display:inline-block;margin-top:13px;padding:5px 10px;border-radius:9px;font-size:10px;background:#ffffff12;color:#dce7ff}
+.quick-list{display:flex;flex-direction:column;gap:11px}
+.quick-item{display:flex;align-items:center;gap:10px;font-size:12px;color:#d9e0f4}
+.quick-icon{width:32px;height:32px;display:grid;place-items:center;background:#ffffff0a;border:1px solid var(--line);border-radius:10px}
+.timer-display{text-align:center;font-size:42px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:12px 0;color:#e8e4ff}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.primary-btn{border:0;border-radius:12px;padding:10px 17px;background:linear-gradient(135deg,#9b8cff,#62cbdc);color:#101629;font-weight:800;font-size:12px;box-shadow:0 8px 24px #8272ff30}
+.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.small-note{font-size:10px;color:var(--muted);line-height:1.8;text-align:center;margin-top:9px}
+.mini-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.cal-cell{padding:7px 2px;text-align:center;border-radius:9px;background:#ffffff06;color:#aab5d0;font-size:10px}
+.cal-cell.active{background:#9b8cff24;color:#c9c0ff;border:1px solid #9b8cff50}
+.cal-cell.done{background:#55d6a01b;color:#7ce1b9}
+footer{text-align:center;color:#68738e;font-size:10px;padding:28px 0 35px}
+.modal-backdrop{position:fixed;inset:0;background:#050814c9;backdrop-filter:blur(8px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex;animation:rise .2s ease}
+.modal{width:min(520px,100%);background:#182139;border:1px solid #ffffff1a;border-radius:23px;padding:23px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+.modal h3{margin:0 0 7px;font-size:18px}.modal-sub{color:var(--muted);font-size:11px;margin-bottom:16px}
+.modal-body{font-size:13px;line-height:2;color:#dbe2f5;white-space:pre-line}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.name-input{width:100%;border:1px solid var(--line);background:#0d1426;color:white;border-radius:11px;padding:11px 13px;outline:none}
+.name-input:focus{border-color:var(--purple)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202b43;border:1px solid #ffffff20;color:#eff4ff;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .now-card{grid-column:1/-1}}
+@media(max-width:600px){.wrap{width:min(100% - 22px,1220px)}header{padding:15px 0}.brand-name{font-size:18px}.brand-sub{font-size:9px}.logo{width:40px;height:40px}.clock{font-size:11px;padding:8px}.header-right .ghost-btn{padding:8px;font-size:11px}.hero{padding:21px 18px;border-radius:21px}.hero p{font-size:12px}.quote{font-size:12px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px;min-height:90px}.stat strong{font-size:22px}.panel{padding:14px;border-radius:18px}.task{grid-template-columns:63px 1fr auto;gap:8px;padding:10px}.time{font-size:10px}.task-title{font-size:12px}.task-meta{font-size:9px}.detail-btn{font-size:9px;padding:6px}.task-actions{gap:5px}.side{grid-template-columns:1fr}.side .now-card{grid-column:auto}.progress-head b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Light / Day theme */
+:root[data-theme="light"]{
+ --bg:#f3f6fc;--panel:rgba(255,255,255,.88);--panel2:#fff;--line:rgba(36,48,76,.12);
+ --text:#202943;--muted:#6d7892;--purple:#7563df;--cyan:#168fa5;--green:#159b70;
+ --orange:#b87527;--pink:#c34e83;--shadow:0 20px 55px rgba(48,65,105,.12);
+}
+:root[data-theme="light"] body{
+ background:radial-gradient(ellipse at 12% 0%,rgba(128,111,238,.12),transparent 36%),radial-gradient(ellipse at 92% 18%,rgba(43,180,195,.10),transparent 31%),var(--bg);
+ color:var(--text)
+}
+:root[data-theme="light"] .clock,
+:root[data-theme="light"] .icon-btn,
+:root[data-theme="light"] .ghost-btn,
+:root[data-theme="light"] .detail-btn{background:#fff;color:#34405d;border-color:var(--line)}
+:root[data-theme="light"] .hero{background:linear-gradient(115deg,rgba(132,118,238,.13),rgba(47,183,195,.10) 60%,#fff)}
+:root[data-theme="light"] .hero p{color:#596681}
+:root[data-theme="light"] .quote{background:#ffffffc9;border-color:#dfe5f1;color:#34405d}
+:root[data-theme="light"] .stat,
+:root[data-theme="light"] .progress-section,
+:root[data-theme="light"] .panel{background:var(--panel);border-color:var(--line)}
+:root[data-theme="light"] .progress-track{background:#e5eaf4}
+:root[data-theme="light"] .task{background:#fff;border-color:#e4e9f2}
+:root[data-theme="light"] .task:hover{background:#fbfcff;border-color:#a99df0}
+:root[data-theme="light"] .task.done{background:#eaf8f2}
+:root[data-theme="light"] .time{color:#6859c7;background:#f0edff;border-color:#ded8ff}
+:root[data-theme="light"] .day-tab{background:#fff;color:#596681;border-color:#e1e6f0}
+:root[data-theme="light"] .day-tab.active{color:#fff;background:linear-gradient(135deg,#7968df,#269eb0)}
+:root[data-theme="light"] .tag{background:#f0f2f8}
+:root[data-theme="light"] .tag.practical{color:#137d5d;background:#e6f7f0}
+:root[data-theme="light"] .tag.theory{color:#6859c7;background:#f0edff}
+:root[data-theme="light"] .tag.break{color:#9a641e;background:#fff3df}
+:root[data-theme="light"] .now-card{background:linear-gradient(145deg,#e9e7ff,#e1f4f6);border-color:#d9def0}
+:root[data-theme="light"] .now-label,
+:root[data-theme="light"] .now-time{color:#596681}
+:root[data-theme="light"] .now-title{color:#26314d}
+:root[data-theme="light"] .now-status{background:#ffffffb8;color:#485573}
+:root[data-theme="light"] .quick-item{color:#46516b}
+:root[data-theme="light"] .quick-icon{background:#f4f6fb;border-color:#e2e7f0}
+:root[data-theme="light"] .timer-display{color:#6555c5}
+:root[data-theme="light"] .cal-cell{background:#f0f3f9;color:#64708a}
+:root[data-theme="light"] .cal-cell.active{background:#eeeaff;color:#6657c7;border-color:#d8d0ff}
+:root[data-theme="light"] .cal-cell.done{background:#e3f6ee;color:#16835f}
+:root[data-theme="light"] .modal{background:#fff;border-color:#e1e6f0}
+:root[data-theme="light"] .modal-body{color:#43506b}
+:root[data-theme="light"] .name-input{background:#f7f8fc;color:#26314d;border-color:#dfe5ef}
+:root[data-theme="light"] .toast{background:#fff;color:#293550;border-color:#dfe5ef}
+:root[data-theme="light"] .modal-backdrop{background:#1b24436b}
+.theme-toggle{font-size:11px;white-space:nowrap;transition:transform .25s,background .25s}
+.theme-toggle:active{transform:scale(.96)}
+
+/* Motion polish */
+.panel,.progress-section,.quote{transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
+.panel:hover{box-shadow:0 18px 48px rgba(0,0,0,.13)}
+.stat{transition:transform .25s ease}
+.stat:hover{transform:translateY(-4px)}
+.logo{animation:logoGlow 4s ease-in-out infinite}
+@keyframes logoGlow{0%,100%{box-shadow:0 8px 26px #8170ff35}50%{box-shadow:0 8px 34px #5bd3e566,0 0 0 7px #9b8cff0c}}
+.task:focus-within{outline:2px solid #9b8cff66;outline-offset:2px}
+.primary-btn,.day-tab,.icon-btn,.ghost-btn,.detail-btn{transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease}
+.primary-btn:active,.day-tab:active,.detail-btn:active{transform:scale(.97)}
+@media(max-width:600px){.theme-toggle{font-size:9px;padding:8px 9px}.header-right{gap:6px}}
+
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">Y!</div><div><div class="brand-name">YOU<span>CAN!</span></div><div class="brand-sub">هر قدم کوچک، یک قدم به جلو</div></div></div>
+ <div class="header-right"><div class="clock" id="liveClock">--:--:--</div><button class="icon-btn theme-toggle" id="themeBtn" type="button">☀️ حالت روشن</button><button class="ghost-btn" id="profileBtn">پروفایل ⚙</button></div>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="eyebrow">✦ فضای شخصی پیشرفت تو</span>
+  <h1>سلام <span id="userName" class="gradient">قهرمان</span>،<br>امروز هم <span class="gradient">می‌تونی!</span></h1>
+  <p id="dateLine">برنامه‌ات آماده است. قدم‌به‌قدم جلو برو؛ لازم نیست همه‌چیز را یک‌باره فتح کنی.</p>
+  <div class="quote">❝ <span id="quoteText">موفقیت حاصل قدم‌های کوچک و پیوسته است.</span> ❞<small id="quoteSource">جمله امروز تو · هر روز یک جمله تازه</small></div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat"><div class="stat-top"><span>کارهای انجام‌شده</span><span class="stat-icon">✓</span></div><strong id="doneCount">۰</strong><small>از <span id="totalCount">۰</span> تسک برنامه</small></div>
+ <div class="stat"><div class="stat-top"><span>درصد پیشرفت</span><span class="stat-icon">◈</span></div><strong id="percent">۰٪</strong><small>پیشرفت کل برنامه</small></div>
+ <div class="stat"><div class="stat-top"><span>زمان مطالعه ثبت‌شده</span><span class="stat-icon">◷</span></div><strong id="studyHours">۰ <small>دقیقه</small></strong><small>بر اساس تسک‌های تکمیل‌شده</small></div>
+ <div class="stat"><div class="stat-top"><span>روز آزمون</span><span class="stat-icon">⚑</span></div><strong id="daysLeft">۵ <small>روز</small></strong><small>تا پنجشنبه · ۲۶ آذر</small></div>
+</section>
+
+<section class="progress-section">
+ <div class="progress-head"><b>نوار پیشرفت هفته</b><span id="progressLabel">هنوز شروع نکردی؛ اولین قدم را بردار!</span></div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="progress-foot"><span>شروع مسیر 🚀</span><span id="progressNumbers">۰ از ۰ کار</span><span>خط پایان 🏁</span></div>
+</section>
+
+<div class="layout">
+ <main class="panel">
+  <div class="section-head"><div><h2>برنامه مطالعاتی تو</h2><p>روی هر تسک بزن تا جزئیات و هدفش را ببینی.</p></div><button class="ghost-btn" id="todayBtn">امروز</button></div>
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="day-info"><span id="selectedDayTitle">برنامه امروز</span><span id="dayProgress">۰ از ۰ انجام شده</span></div>
+  <div class="task-list" id="taskList"></div>
+ </main>
+ <aside class="side">
+  <section class="now-card">
+   <div class="now-label">⏱ وضعیت بر اساس ساعت دستگاهت</div>
+   <div class="now-title" id="nowTitle">در حال بررسی برنامه...</div>
+   <div class="now-time" id="nowTime">--:--</div>
+   <span class="now-status" id="nowStatus">برنامه امروز</span>
+  </section>
+  <section class="panel">
+   <div class="section-head"><div><h2>تایمر تمرکز</h2><p>یک بازه تمرکز برای خودت بساز.</p></div><span>◷</span></div>
+   <div class="timer-display" id="timerDisplay">25:00</div>
+   <div class="timer-controls"><button class="primary-btn" id="timerStart">شروع تمرکز</button><button class="ghost-btn" id="timerReset">بازنشانی</button></div>
+   <div class="small-note">۲۵ دقیقه تمرکز + استراحت کوتاه. تایمر فقط وقتی این صفحه باز است کار می‌کند.</div>
+  </section>
+  <section class="panel">
+   <div class="section-head"><div><h2>نقشه هفته</h2><p>هر روز یک قدم جلوتر.</p></div><span>▦</span></div>
+   <div class="quick-list">
+    <div class="quick-item"><span class="quick-icon">📚</span><span>تئوری: علیپور و خوشخوان</span></div>
+    <div class="quick-item"><span class="quick-icon">💻</span><span>عملی: تمرین‌های Codeforces</span></div>
+    <div class="quick-item"><span class="quick-icon">🎯</span><span>هدف: آمادگی برای آزمون پنجشنبه</span></div>
+   </div>
+   <div class="mini-calendar" id="miniCalendar"></div>
+  </section>
+ </aside>
+</div>
+<footer>YOUCAN! · ساخته شده برای تمرکز، استمرار و پیشرفت تو ✦<br>اطلاعات و تیک‌ها روی همین دستگاه ذخیره می‌شوند.</footer>
+</div>
+
+<div class="modal-backdrop" id="detailModal"><div class="modal"><h3 id="modalTitle">جزئیات تسک</h3><div class="modal-sub" id="modalSub"></div><div class="modal-body" id="modalBody"></div><div class="modal-footer"><button class="ghost-btn" id="modalClose">بستن</button><button class="primary-btn" id="modalDone">انجام شد ✓</button></div></div></div>
+<div class="modal-backdrop" id="profileModal"><div class="modal"><h3>تنظیمات پروفایل</h3><div class="modal-sub">نامی که در پنل به تو نمایش داده می‌شود.</div><label for="nameField" style="font-size:12px;color:#b9c4df">اسم تو</label><input id="nameField" class="name-input" maxlength="24" placeholder="مثلاً آرش"><div class="modal-footer"><button class="ghost-btn" id="profileClose">انصراف</button><button class="primary-btn" id="saveName">ذخیره نام</button></div><p class="small-note">نام و وضعیت تسک‌ها فقط در حافظه محلی همین مرورگر ذخیره می‌شوند.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const days = [
+ {key:'sat',label:'شنبه',dateOffset:0,tasks:[
+  T('18:30','19:30','تئوری','اصول شمارش · علیپور','۱۰ تا ۱۲ سؤال','کتاب آنالیز ترکیبی علیپور را باز کن. اصل ضرب، اصل جمع و اصل متمم را مرور کن و سؤال‌های این بخش را حل کن. هدف این بازه حدود ۱۰ تا ۱۲ سؤال تشریحی است. اگر سؤالی سخت‌تر بود، روش حل را کامل بنویس.','علیپور · اصول شمارش','تئوری'),
+  T('19:45','20:30','عملی','Greedy · Codeforces','۲ مسئله · ریتینگ ۸۰۰ تا ۱۰۰۰','دو مسئله Greedy انتخاب کن: یکی ۸۰۰ یا ۹۰۰ و دیگری نزدیک ۱۰۰۰. قبل از کدنویسی ایده حریصانه را توضیح بده و بعد مستقل پیاده‌سازی کن.','Codeforces · Greedy','عملی'),
+  T('20:45','21:15','تئوری','اصول شمارش · خوشخوان تشریحی','۴ تا ۵ سؤال','از بخش تشریحی آنالیز ترکیبی خوشخوان ۴ تا ۵ سؤال اصول شمارش حل کن. هدف تمرین تنوع صورت سؤال‌هاست؛ فعلاً تست‌های دشوار را برای روزهای بعد نگه دار.','خوشخوان · اصول شمارش','تئوری')
+ ]},
+ {key:'sun',label:'یکشنبه',dateOffset:1,tasks:[
+  T('12:00','13:30','عملی','Greedy · Codeforces','۳ مسئله · ۹۰۰، ۱۰۰۰ و ۱۱۰۰','سه مسئله Greedy حل کن: یکی ۹۰۰، یکی ۱۰۰۰ و یکی ۱۱۰۰. برای هر مسئله دلیل درستی انتخاب حریصانه را بررسی کن. اگر نتوانستی، ایده را یاد بگیر و کد را بدون نگاه دوباره بنویس.','Codeforces · Greedy','عملی'),
+  T('14:00','15:30','تئوری','اصول شمارش · علیپور','۲۰ تا ۲۵ سؤال','از کتاب علیپور مبحث اصول شمارش را حل کن. حدود ۱۵ تا ۱۸ سؤال از اصل ضرب و جمع و ۵ تا ۷ سؤال از متمم و مسائل ترکیبی. این بازه برای حل سریع و تثبیت پایه‌هاست.','علیپور · اصول شمارش','تئوری'),
+  T('16:00','17:30','عملی','Math · Codeforces','۳ مسئله · ۸۰۰ تا ۱۱۰۰','سه مسئله Math انتخاب کن: یک ۸۰۰، یک ۹۰۰ و یک ۱۰۰۰ تا ۱۱۰۰. روی بخش‌پذیری، باقی‌مانده، زوج و فرد، ب.م.م و خواص اعداد تمرکز کن.','Codeforces · Math','عملی'),
+  T('18:30','20:00','تئوری','اصول شمارش · خوشخوان','۸ تا ۱۰ تشریحی + ۱۰ تا ۱۲ تست','از خوشخوان ۸ تا ۱۰ سؤال تشریحی و ۱۰ تا ۱۲ تست اصول شمارش حل کن. تست‌ها را با دقت تحلیل کن؛ برای هر تست دلیل رد گزینه‌های مهم را مشخص کن.','خوشخوان · اصول شمارش','تئوری'),
+  T('20:30','21:30','عملی','تمرین ترکیبی Greedy و Math','۲ مسئله · ریتینگ ۱۰۰۰ تا ۱۱۰۰','یک مسئله Greedy و یک مسئله Math در محدوده ۱۰۰۰ تا ۱۱۰۰ حل کن. تلاش کن بدون کمک Editorial ایده را پیدا کنی.','Codeforces · تمرین ترکیبی','عملی'),
+  T('21:30','22:00','تئوری','جایگشت خطی · علیپور','۸ تا ۱۰ سؤال','از بخش جایگشت خطی علیپور ۸ تا ۱۰ سؤال حل کن. روی ترتیب اشیا، جایگاه‌ها و تشخیص حالت‌های مجاز تمرکز کن.','علیپور · جایگشت خطی','تئوری')
+ ]},
+ {key:'mon',label:'دوشنبه',dateOffset:2,tasks:[
+  T('12:00','13:30','عملی','Math · Codeforces','۳ مسئله · ۹۰۰ تا ۱۲۰۰','سه مسئله Math حل کن: یکی ۹۰۰، یکی ۱۰۰۰ و یکی ۱۱۰۰ تا ۱۲۰۰. روی مسائل نیازمند مشاهده ریاضی و استدلال تمرکز کن.','Codeforces · Math','عملی'),
+  T('14:00','15:30','تئوری','تبدیل · علیپور و خوشخوان','۱۲ تا ۱۴ علیپور + ۸ تا ۱۰ تشریحی خوشخوان','ابتدا از علیپور ۱۲ تا ۱۴ سؤال مبحث جایگشت r شی از n شی (تبدیل) حل کن. سپس ۸ تا ۱۰ سؤال تشریحی خوشخوان. در صورت باقی ماندن وقت، ۲ تست خوشخوان هم بررسی کن.','علیپور و خوشخوان · تبدیل','تئوری'),
+  T('16:00','17:30','عملی','Bitwise · Codeforces','۳ مسئله · ۸۰۰ تا ۱۱۰۰','سه مسئله از ۸۰۰ تا ۱۱۰۰ حل کن. AND، OR، XOR، شیفت و خواص عملیات بیتی را تمرین کن. دست‌کم یک مسئله را از ابتدا بدون دیدن کد دیگران پیاده‌سازی کن.','Codeforces · Bitwise','عملی'),
+  T('18:30','20:00','تئوری','ترکیب · علیپور','۲۰ تا ۲۵ سؤال','از کتاب علیپور مبحث ترکیب را حل کن. ۱۰ سؤال پایه، ۱۰ سؤال متنوع و ۲ تا ۵ سؤال فکری‌تر انتخاب کن. مراقب تفاوت انتخاب و ترتیب‌دادن باش.','علیپور · ترکیب','تئوری'),
+  T('20:30','21:30','عملی','Bitmask · Codeforces','۲ مسئله · ۱۰۰۰ تا ۱۲۰۰','دو مسئله Bitmask حل کن؛ یکی حدود ۱۰۰۰ و دیگری ۱۱۰۰ تا ۱۲۰۰. نمایش مجموعه با بیت‌ها، بررسی عضویت و عملیات روی زیرمجموعه‌ها را تمرین کن.','Codeforces · Bitmask','عملی'),
+  T('21:30','22:00','تئوری','تبدیل · خوشخوان تستی','۳ تا ۴ تست','۳ تا ۴ تست خوشخوان از مبحث تبدیل حل کن. اگر تستی را درست زدی ولی استدلالت کامل نیست، آن را حل‌شده حساب نکن و راه‌حل را بررسی کن.','خوشخوان · تبدیل تستی','تئوری')
+ ]},
+ {key:'tue',label:'سه‌شنبه',dateOffset:3,tasks:[
+  T('12:00','13:30','عملی','Sort · Codeforces','۳ مسئله · ۸۰۰ تا ۱۲۰۰','سه مسئله انتخاب کن: یکی ۸۰۰ تا ۹۰۰، یکی ۱۰۰۰ و یکی ۱۱۰۰ تا ۱۲۰۰. مرتب‌سازی معمولی، مرتب‌سازی بر اساس معیار و ترکیب Sort با Greedy را تمرین کن.','Codeforces · Sort','عملی'),
+  T('14:00','15:30','تئوری','ترکیب · علیپور','۲۲ تا ۲۷ سؤال','از علیپور مبحث ترکیب را ادامه بده. ۱۲ تا ۱۵ سؤال معمولی، ۶ تا ۸ سؤال متنوع و ۴ سؤال کمی دشوارتر انتخاب کن. سعی کن از هر تیپ مسئله نمونه‌ای حل کنی.','علیپور · ترکیب','تئوری'),
+  T('16:00','17:30','عملی','cnt · Codeforces','۳ مسئله · ۸۰۰ تا ۱۱۰۰','سه مسئله درباره شمارش فراوانی حل کن: یکی ۸۰۰ تا ۹۰۰، یکی ۹۰۰ تا ۱۰۰۰ و یکی ۱۰۰۰ تا ۱۱۰۰. از آرایه برای شمارش و تحلیل فراوانی‌ها استفاده کن.','Codeforces · cnt','عملی'),
+  T('18:30','20:00','تئوری','ترکیب · خوشخوان','۵ تا ۶ تشریحی + ۵ تا ۶ تست','از خوشخوان ۵ تا ۶ سؤال تشریحی و ۵ تا ۶ تست ترکیب حل کن. تست‌های ترکیبی را با دقت بیشتری بررسی کن و راه‌حل را مرحله‌به‌مرحله بنویس.','خوشخوان · ترکیب','تئوری'),
+  T('20:30','21:30','عملی','Prefix Sum · Codeforces','۲ تا ۳ مسئله · ۹۰۰ تا ۱۲۰۰','۲ تا ۳ مسئله حل کن: یکی ۹۰۰ تا ۱۰۰۰، یکی ۱۰۰۰ تا ۱۱۰۰ و در صورت امکان یکی ۱۲۰۰. Prefix Sum یک‌بعدی و محاسبه مجموع بازه‌ای را تمرین کن.','Codeforces · Prefix Sum','عملی'),
+  T('21:30','22:00','تئوری','ترکیب · خوشخوان تستی','۳ تا ۴ تست','۳ تا ۴ تست ترکیب خوشخوان حل کن. اولویت با تست‌هایی است که در آن‌ها چند ایده شمارشی با هم ترکیب شده‌اند.','خوشخوان · ترکیب تستی','تئوری')
+ ]},
+ {key:'wed',label:'چهارشنبه',dateOffset:4,tasks:[
+  T('12:00','13:30','عملی','Two Pointers · Codeforces','۳ مسئله · ۹۰۰ تا ۱۲۰۰','سه مسئله حل کن: یکی ۹۰۰ تا ۱۰۰۰، یکی ۱۰۰۰ تا ۱۱۰۰ و یکی ۱۱۰۰ تا ۱۲۰۰. حرکت دو اشاره‌گر، آرایه مرتب و پیدا کردن بازه مناسب را تمرین کن.','Codeforces · Two Pointers','عملی'),
+  T('14:00','15:30','تئوری','جایگشت دوری و تکمیل تئوری','۶ علیپور + ۸ تا ۱۰ تشریحی + ۳ تا ۴ تست','ابتدا هر ۶ سؤال جایگشت دوری علیپور را حل کن. سپس ۸ تا ۱۰ سؤال تشریحی و ۳ تا ۴ تست خوشخوان بزن. در پایان، اگر وقت ماند نکات تبدیل و جایگشت خطی را مرور کن.','علیپور و خوشخوان · جایگشت دوری','تئوری'),
+  T('16:00','17:30','عملی','Boundها · Codeforces','۳ مسئله · ۱۰۰۰ تا ۱۳۰۰','سه مسئله انتخاب کن: یکی ۱۰۰۰، یکی ۱۱۰۰ و یکی ۱۲۰۰ تا ۱۳۰۰. lower_bound، upper_bound، تعداد عناصر در بازه و ترکیب با Sort و Prefix Sum را تمرین کن.','Codeforces · Boundها','عملی'),
+  T('18:30','20:00','تئوری','مرور تست‌های منتخب خوشخوان','۱۰ تا ۱۲ تست منتخب','۵ تا ۶ تست اصول شمارش و تبدیل و ۵ تا ۶ تست ترکیب را مرور یا حل کن. اولویت با تست‌هایی است که قبلاً اشتباه کرده‌ای یا ایده‌شان برایت روشن نبوده است.','خوشخوان · مرور تستی','تئوری'),
+  T('20:30','21:30','عملی','آزمون شبیه‌سازی Codeforces','۳ مسئله · ۹۰۰ تا ۱۲۰۰','سه مسئله از ریتینگ ۹۰۰ تا ۱۲۰۰ انتخاب کن و در شرایط آزمون حل کن. Editorial و راهنمایی ممنوع؛ زمان را مدیریت کن و در پایان کدها را تست کن.','Codeforces · آزمون تمرینی','عملی'),
+  T('21:30','22:00','تئوری','مرور نهایی ترکیبیات','فرمول‌ها و سؤال‌های علامت‌دار','فرمول‌های جایگشت و ترکیب، ضرب و جمع و متمم، تبدیل و جایگشت دوری را مرور کن. فقط اشتباهات و نکات علامت‌دار را ببین؛ مبحث جدید شروع نکن.','مرور نهایی','تئوری')
+ ]}
+];
+function T(start,end,type,title,target,detail,source,kind){return {start,end,type,title,target,detail,source,kind};}
+const quotes=[
+"قرار نیست هر روز عالی باشی؛ فقط کافی است هر روز کمی جلوتر بروی.",
+"پیشرفت واقعی، حاصل کارهای کوچکی است که هر روز تکرار می‌کنی.",
+"به خودت فرصت بده؛ مهارت با تمرین ساخته می‌شود، نه با عجله.",
+"هر مسئله‌ای که امروز برایش تلاش می‌کنی، فردا کمی آسان‌تر می‌شود.",
+"تمرکز کن روی قدم بعدی، نه تمام مسیری که هنوز باقی مانده.",
+"شروع ناقص، بهتر از منتظر ماندن برای شروع بی‌نقص است.",
+"تو لازم نیست سریع‌ترین باشی؛ فقط باید ادامه بدهی.",
+"اشتباه کردن بخشی از یادگیری است؛ از آن اطلاعات بگیر و جلو برو.",
+"امروز فرصتی تازه است برای نزدیک‌تر شدن به چیزی که می‌خواهی.",
+"توانایی از دل تمرین‌های سخت و تکرارهای هوشمندانه بیرون می‌آید.",
+"یک ساعت تمرکز واقعی، از چند ساعت حواس‌پرتی ارزشمندتر است.",
+"به مسیرت وفادار بمان؛ نتیجه از استمرار می‌آید."
+];
+const storeKey='youcan-study-v1';
+let saved=JSON.parse(localStorage.getItem(storeKey)||'{}');
+let completed=new Set(saved.completed||[]);
+let userName=saved.name||'قهرمان';
+let selected=0,activeTask=null,timerSeconds=1500,timerRunning=false,timerInterval=null;
+function persist(){saved={...saved,name:userName,completed:[...completed]};localStorage.setItem(storeKey,JSON.stringify(saved));}
+function fa(n){return new Intl.NumberFormat('fa-IR').format(n)}
+function dayDate(i){const d=new Date();const dow=d.getDay();const diff=(dow-6+7)%7;const sat=new Date(d);sat.setDate(d.getDate()-diff+i);return sat}
+function dateStr(d){return new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'}).format(d)}
+function taskId(dayIndex,taskIndex){return days[dayIndex].key+'-'+taskIndex}
+function duration(t){const [sh,sm]=t.start.split(':').map(Number),[eh,em]=t.end.split(':').map(Number);return eh*60+em-sh*60-sm}
+function allTasks(){return days.flatMap((d,i)=>d.tasks.map((t,j)=>({...t,id:taskId(i,j),di:i,dur:duration(t)})))}
+function dayTasks(i){return days[i].tasks.map((t,j)=>({...t,id:taskId(i,j),di:i,dur:duration(t)}))}
+function updateClock(){const d=new Date();document.getElementById('liveClock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d);document.getElementById('dateLine').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d)+' · برنامه‌ات را با آرامش و تمرکز پیش ببر.'}
+function setQuote(){const key=new Date().toISOString().slice(0,10);let idx=0;for(let i=0;i<key.length;i++)idx=(idx*31+key.charCodeAt(i))%quotes.length;document.getElementById('quoteText').textContent=quotes[idx]}
+function renderTabs(){const el=document.getElementById('dayTabs');el.innerHTML='';days.forEach((d,i)=>{const b=document.createElement('button');b.className='day-tab'+(selected===i?' active':'');b.textContent=d.label+' · '+dateStr(dayDate(i));b.onclick=()=>{selected=i;renderAll()};el.appendChild(b)})}
+function renderTasks(){const tasks=dayTasks(selected),list=document.getElementById('taskList');list.innerHTML='';document.getElementById('selectedDayTitle').textContent='برنامه '+days[selected].label+' · '+dateStr(dayDate(selected));let count=tasks.filter(t=>completed.has(t.id)).length;document.getElementById('dayProgress').textContent=fa(count)+' از '+fa(tasks.length)+' انجام شده';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(completed.has(t.id)?' done':'');row.style.animationDelay=(i*.04)+'s';const tag=t.type==='عملی'?'practical':'theory';row.innerHTML=`<div class="time">${t.start}<br>—<br>${t.end}</div><div><div class="task-title">${t.title}</div><div class="task-meta"><span class="tag ${tag}">${t.type}</span><span class="tag">${t.target}</span></div></div><div class="task-actions"><button class="detail-btn" type="button">جزئیات</button><input class="check" type="checkbox" aria-label="انجام شد" ${completed.has(t.id)?'checked':''}></div>`;row.querySelector('.detail-btn').onclick=()=>openDetail(t);row.querySelector('.check').onchange=e=>{if(e.target.checked){completed.add(t.id);toast('آفرین! یک قدم دیگر جلو رفتی ✨')}else completed.delete(t.id);persist();renderAll()};list.appendChild(row)})}
+function renderStats(){const all=allTasks(),done=all.filter(t=>completed.has(t.id)),pct=Math.round(done.length/all.length*100),mins=done.reduce((s,t)=>s+t.dur,0);document.getElementById('doneCount').textContent=fa(done.length);document.getElementById('totalCount').textContent=fa(all.length);document.getElementById('percent').textContent=fa(pct)+'٪';document.getElementById('studyHours').innerHTML=fa(mins)+' <small>دقیقه</small>';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressNumbers').textContent=fa(done.length)+' از '+fa(all.length)+' کار';document.getElementById('progressLabel').textContent=pct===0?'هنوز شروع نکردی؛ اولین قدم را بردار!':pct===100?'همه کارها انجام شد؛ فوق‌العاده‌ای!':pct<35?'شروع خوبی است؛ ادامه بده.':pct<70?'داری عالی پیش می‌روی؛ ثابت‌قدم بمان.':'به خط پایان نزدیک شدی؛ ادامه بده!';const today=new Date(),exam=dayDate(5);exam.setHours(0,0,0,0);const now=new Date();now.setHours(0,0,0,0);document.getElementById('daysLeft').innerHTML=fa(Math.max(0,Math.ceil((exam-now)/86400000)))+' <small>روز</small>';document.getElementById('userName').textContent=userName;document.getElementById('miniCalendar').innerHTML=days.map((d,i)=>{const n=dayTasks(i).filter(t=>completed.has(t.id)).length,alln=d.tasks.length;return `<div class="cal-cell ${n===alln?'done':''} ${i===selected?'active':''}">${d.label.slice(0,2)}<br>${fa(n)}/${fa(alln)}</div>`}).join('')}
+function renderNow(){const now=new Date(),day=now.getDay(),idx=day===6?0:day>=0&&day<=4?day+1:-1;let title='فعلاً برنامه‌ای برای این روز ثبت نشده',time='برنامه شنبه تا چهارشنبه',status='روز استراحت یا آزمون';if(idx>=0&&idx<5){const mins=now.getHours()*60+now.getMinutes(),ts=dayTasks(idx);let current=ts.find(t=>mins>=Number(t.start.slice(0,2))*60+Number(t.start.slice(3))&&mins<Number(t.end.slice(0,2))*60+Number(t.end.slice(3)));let next=ts.find(t=>Number(t.start.slice(0,2))*60+Number(t.start.slice(3))>mins);if(current){title=current.title;time=current.start+' تا '+current.end;status='الان زمان مطالعه است';}else if(next){title='بعدی: '+next.title;time='شروع در ساعت '+next.start;status='برای بازه بعدی آماده شو';}else{title='برنامه امروز تمام شده';time='خسته نباشی؛ استراحت کن.';status='پایان مطالعه امروز';}}document.getElementById('nowTitle').textContent=title;document.getElementById('nowTime').textContent=time;document.getElementById('nowStatus').textContent=status}
+function renderAll(){renderTabs();renderTasks();renderStats();renderNow()}
+function openDetail(t){
+    activeTask=t;
+    document.getElementById('modalTitle').textContent=t.title;
+    document.getElementById('modalSub').textContent=days[t.di].label+' · '+t.start+' تا '+t.end+' · '+t.type+' · '+t.source;
+    document.getElementById('modalBody').textContent=
+        'هدف این بازه: '+t.target+
+        '\n\n'+t.detail+
+        '\n\nپیشنهاد: اگر در زمان مشخص‌شده به تعداد هدف نرسیدی، کیفیت حل را فدای تعداد نکن. سؤال‌های سخت را علامت بزن تا در مرور دوباره به آن‌ها برگردی.';
+    document.getElementById('modalDone').textContent=completed.has(t.id)?'لغو انجام ✓':'علامت‌گذاری به‌عنوان انجام‌شده';
+    document.getElementById('detailModal').classList.add('show');
+}
+function closeDetail(){document.getElementById('detailModal').classList.remove('show')}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+
+const themeKey='youcan-theme-v1';
+
+// فقط حالت روشن یا تاریک ذخیره می‌شود؛ پیش‌فرض همیشه تاریک است
+let themeMode=localStorage.getItem(themeKey)==='light'?'light':'dark';
+
+function applyTheme(){
+    document.documentElement.dataset.theme=themeMode;
+
+    const btn=document.getElementById('themeBtn');
+    if(btn){
+        btn.textContent=themeMode==='light'?'🌙 حالت تاریک':'☀️ حالت روشن';
+        btn.title='برای تغییر پوسته کلیک کن';
+    }
+}
+
+function cycleTheme(){
+    themeMode=themeMode==='dark'?'light':'dark';
+
+    localStorage.setItem(themeKey,themeMode);
+    applyTheme();
+
+    toast(themeMode==='light'?'حالت روشن فعال شد':'حالت تاریک فعال شد');
+}
+
+document.getElementById('themeBtn').onclick=cycleTheme;
+
+applyTheme();
+
+document.getElementById('modalClose').onclick=closeDetail;document.getElementById('detailModal').onclick=e=>{if(e.target.id==='detailModal')closeDetail()};document.getElementById('modalDone').onclick=()=>{if(!activeTask)return;if(completed.has(activeTask.id))completed.delete(activeTask.id);else completed.add(activeTask.id);persist();closeDetail();renderAll();toast('وضعیت تسک ذخیره شد')};
+document.getElementById('profileBtn').onclick=()=>{document.getElementById('nameField').value=userName;document.getElementById('profileModal').classList.add('show')};document.getElementById('profileClose').onclick=()=>document.getElementById('profileModal').classList.remove('show');document.getElementById('saveName').onclick=()=>{const v=document.getElementById('nameField').value.trim();if(v)userName=v;persist();renderStats();document.getElementById('profileModal').classList.remove('show');toast('نامت ذخیره شد')};
+document.getElementById('todayBtn').onclick=()=>{const d=new Date().getDay();selected=(d+1)%7;if(selected>4)selected=0;renderAll()};
+function timerRender(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+document.getElementById('timerStart').onclick=()=>{if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerStart').textContent='ادامه تمرکز';return}timerRunning=true;document.getElementById('timerStart').textContent='توقف';timerInterval=setInterval(()=>{timerSeconds--;timerRender();if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;timerSeconds=1500;timerRender();document.getElementById('timerStart').textContent='شروع تمرکز';toast('آفرین! یک جلسه تمرکز کامل شد 🎉')}},1000)};
+document.getElementById('timerReset').onclick=()=>{clearInterval(timerInterval);timerRunning=false;timerSeconds=1500;timerRender();document.getElementById('timerStart').textContent='شروع تمرکز'};
+const todayD=new Date().getDay();selected=(todayD+1)%7;if(selected>4)selected=0;
+applyTheme();
+setQuote();
+updateClock();
+renderAll();
+timerRender();
+setInterval(()=>{updateClock();renderNow();if(themeMode==='auto')applyTheme();},1000);
+</script>
+</body>
+</html>
