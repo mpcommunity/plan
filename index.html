@@ -175,6 +175,64 @@ footer{text-align:center;color:#68738e;font-size:10px;padding:28px 0 35px}
 .primary-btn:active,.day-tab:active,.detail-btn:active{transform:scale(.97)}
 @media(max-width:600px){.theme-toggle{font-size:9px;padding:8px 9px}.header-right{gap:6px}}
 
+/* Mobile layout fixes: prevent page-level horizontal overflow */
+@media(max-width:600px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .wrap{width:calc(100% - 24px);max-width:1220px;margin-inline:auto}
+ header{width:100%;min-width:0;flex-wrap:wrap;align-items:center;gap:10px;padding:15px 0}
+ .brand{min-width:0;flex:1 1 100%;gap:9px}
+ .brand>div:last-child{min-width:0}
+ .header-right{width:100%;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px}
+ .clock,.header-right .icon-btn,.header-right .ghost-btn{min-width:0;max-width:100%;white-space:nowrap}
+ .hero,.hero-content,.progress-section,.layout,.panel,.side,.stat{min-width:0;max-width:100%}
+ .hero{padding:20px 15px}
+ h1{font-size:clamp(23px,7vw,31px);overflow-wrap:anywhere}
+ .hero p,.quote{overflow-wrap:anywhere}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:11px;overflow:hidden}
+ .stat-top{gap:5px;font-size:11px}
+ .stat strong{font-size:21px;overflow-wrap:anywhere}
+ .progress-head,.progress-foot{flex-wrap:wrap;min-width:0}
+ .progress-head span,.progress-foot span{min-width:0;overflow-wrap:anywhere}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .panel{padding:13px}
+ .section-head{min-width:0;flex-wrap:wrap;align-items:flex-start}
+ .section-head>div{min-width:0;max-width:100%}
+ .day-tabs{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+ .day-info{min-width:0;flex-wrap:wrap;align-items:flex-start}
+ .task-list{width:100%;min-width:0}
+ .task{width:100%;min-width:0;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:10px}
+ .task>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+ .task-title{overflow-wrap:anywhere;word-break:normal}
+ .task-meta{min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}
+ .tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .time{min-width:0;padding:7px 2px;font-size:10px}
+ .task-actions{grid-column:2;grid-row:2;justify-self:end;min-width:0;flex-wrap:wrap}
+ .detail-btn{white-space:nowrap}
+ .side{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+ .side .now-card{grid-column:auto}
+ .now-card,.quick-item,.small-note{min-width:0;overflow-wrap:anywhere}
+ .timer-display{font-size:clamp(34px,11vw,42px)}
+ .timer-controls{flex-wrap:wrap}
+ .mini-calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+ .cal-cell{min-width:0;padding:7px 1px;font-size:9px}
+ .modal-backdrop{padding:10px}
+ .modal{width:100%;max-width:520px;min-width:0;padding:17px;max-height:90vh;max-height:90dvh}
+ .modal-footer{flex-wrap:wrap}
+ .toast{width:calc(100% - 28px);max-width:420px;text-align:center}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 18px)}
+ .header-right{justify-content:flex-start}
+ .clock{font-size:10px;padding:7px}
+ .theme-toggle,.header-right .ghost-btn{font-size:10px;padding:7px 8px}
+ .stats{gap:7px}
+ .stat{padding:9px}
+ .task{grid-template-columns:51px minmax(0,1fr);gap:7px;padding:8px}
+ .task-title{font-size:11px}
+ .task-meta{font-size:9px}
+ .panel{padding:11px}
+}
 </style>
 </head>
 <body>
@@ -335,32 +393,22 @@ function closeDetail(){document.getElementById('detailModal').classList.remove('
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 
 const themeKey='youcan-theme-v1';
-
-// فقط حالت روشن یا تاریک ذخیره می‌شود؛ پیش‌فرض همیشه تاریک است
 let themeMode=localStorage.getItem(themeKey)==='light'?'light':'dark';
-
 function applyTheme(){
     document.documentElement.dataset.theme=themeMode;
-
     const btn=document.getElementById('themeBtn');
     if(btn){
         btn.textContent=themeMode==='light'?'🌙 حالت تاریک':'☀️ حالت روشن';
         btn.title='برای تغییر پوسته کلیک کن';
     }
 }
-
 function cycleTheme(){
     themeMode=themeMode==='dark'?'light':'dark';
-
     localStorage.setItem(themeKey,themeMode);
     applyTheme();
-
     toast(themeMode==='light'?'حالت روشن فعال شد':'حالت تاریک فعال شد');
 }
-
 document.getElementById('themeBtn').onclick=cycleTheme;
-
-applyTheme();
 
 document.getElementById('modalClose').onclick=closeDetail;document.getElementById('detailModal').onclick=e=>{if(e.target.id==='detailModal')closeDetail()};document.getElementById('modalDone').onclick=()=>{if(!activeTask)return;if(completed.has(activeTask.id))completed.delete(activeTask.id);else completed.add(activeTask.id);persist();closeDetail();renderAll();toast('وضعیت تسک ذخیره شد')};
 document.getElementById('profileBtn').onclick=()=>{document.getElementById('nameField').value=userName;document.getElementById('profileModal').classList.add('show')};document.getElementById('profileClose').onclick=()=>document.getElementById('profileModal').classList.remove('show');document.getElementById('saveName').onclick=()=>{const v=document.getElementById('nameField').value.trim();if(v)userName=v;persist();renderStats();document.getElementById('profileModal').classList.remove('show');toast('نامت ذخیره شد')};
@@ -374,7 +422,7 @@ setQuote();
 updateClock();
 renderAll();
 timerRender();
-setInterval(()=>{updateClock();renderNow();if(themeMode==='auto')applyTheme();},1000);
+setInterval(()=>{updateClock();renderNow();},1000);
 </script>
 </body>
 </html>
